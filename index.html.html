@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic Gate Lab - ห้องทดลองวงจรลอจิก</title>
+<style>
+:root{--bg:#170e22;--panel:#241832;--panel2:#30203f;--purple:#7139b5;--line:#68458a;--text:#f5edff;--muted:#c0afd2;--green:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px}
+main{max-width:850px;margin:auto;display:grid;gap:14px}.hero{padding:22px;border-radius:18px;background:linear-gradient(130deg,#26123f,#54268a,#28143d)}
+h1{margin:5px 0;font-size:clamp(25px,5vw,36px)}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.tabs,.gates,.inputs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1}
+button,select{cursor:pointer;font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px}
+button:hover,button.active{background:var(--purple);border-color:#c084fc}
+.gates button{flex:1 1 90px}.gates strong{display:block;font-size:19px}
+button:focus-visible{outline:2px solid #c084fc;outline-offset:2px}
+.simrow{display:flex;align-items:center;justify-content:space-around;gap:10px;margin:22px 0;flex-wrap:wrap}
+.switch{min-width:105px;padding:13px;background:#322044}.switch.on{background:#245b42;border-color:var(--green)}
+.switch b{display:block;font-size:27px}.switch small{display:block}
+svg{width:150px;max-width:35%}.wire{stroke:#a78bfa;stroke-width:3;fill:none;stroke-linecap:round}
+.led{width:36px;height:36px;border-radius:50%;display:block;background:#51475c;border:3px solid #8a7b9d}.led.on{background:var(--green);box-shadow:0 0 17px var(--green);border-color:#bbf7d0}
+.output{text-align:center;min-width:75px}.expression{text-align:center;padding:14px;border-radius:12px;background:#30203f}.expression b{display:block;color:#d8b4fe;font-size:22px;margin:5px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;background:var(--panel2);padding:12px;border-radius:10px}.stat b{font-size:22px}
+.hidden{display:none!important}table{width:100%;border-collapse:collapse;text-align:center;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line)}th{color:#d8b4fe}
+.lesson{display:flex;align-items:center;gap:12px;margin:12px 0}.symbol{min-width:76px;text-align:center;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+.answers{display:grid;gap:8px}.answers button{text-align:left}.good{color:var(--green)}.bad{color:#fb9b82}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px}
+@media(max-width:480px){body{padding:10px}.simrow{gap:7px}.switch{min-width:88px;padding:9px}svg{width:105px}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="muted">DIGITAL ELECTRONICS LAB</div><h1>⚡ LOGIC GATE LAB</h1><div>ห้องทดลองวงจรลอจิกดิจิทัล</div><p class="muted">SIMULATOR READY · PURPLE EDITION</p></header>
+<nav class="tabs">
+<button class="active" data-tab="sim">⚡ ทดลองวงจร</button><button data-tab="learn">📖 บทเรียน</button><button data-tab="truth">▦ ตารางความจริง</button><button data-tab="quiz">✎ แบบทดสอบ</button>
+</nav>
+<section id="sim" class="panel">
+<h2>01 / เลือก Logic Gate</h2><div class="gates" id="gates">
+<button class="active" data-gate="AND"><strong>∩</strong>AND</button><button data-gate="OR"><strong>≥1</strong>OR</button><button data-gate="NOT"><strong>▷○</strong>NOT</button><button data-gate="NAND"><strong>∩○</strong>NAND</button><button data-gate="NOR"><strong>≥1○</strong>NOR</button><button data-gate="XOR"><strong>=1</strong>XOR</button><button data-gate="XNOR"><strong>=1○</strong>XNOR</button>
+</div>
+<hr style="border-color:var(--line);margin:18px 0">
+<h2>02 / แผงทดลองวงจร</h2><p class="muted">กดสวิตช์เพื่อเปลี่ยนสถานะอินพุต 0 และ 1</p>
+<div class="simrow">
+<div class="inputs"><button class="switch" id="swA">INPUT A<b id="valA">0</b><small id="stateA">OFF</small></button><button class="switch" id="swB">INPUT B<b id="valB">0</b><small id="stateB">OFF</small></button></div>
+<svg viewBox="0 0 140 120" aria-label="แผนภาพประตูลอจิก"><path class="wire" d="M0 27 H36 M0 93 H36 M36 27 V93 M36 60 H48 M107 60 H140"/><path d="M48 15 H72 Q112 15 112 60 Q112 105 72 105 H48 Z" fill="#633c89" stroke="#c084fc" stroke-width="2.5"/><text x="79" y="65" fill="white" text-anchor="middle" font-size="13" font-weight="bold" id="gateLabel">AND</text></svg>
+<div class="output"><small>OUTPUT Y</small><span id="led" class="led" style="margin:8px auto"></span><b id="outVal" style="font-size:25px">0</b><div class="muted" id="outState">LOW</div></div>
+</div>
+<div class="expression"><small class="muted">LOGIC EXPRESSION</small><b id="expression">Y = A · B</b><span class="muted" id="explain">เอาต์พุตเป็น 1 เมื่ออินพุตทั้งสองเป็น 1</span></div>
+<p><button id="reset" style="width:100%;background:#51336e">↻ รีเซ็ตสวิตช์</button></p>
+<h2>03 / สรุปสถานะ</h2><div class="grid3"><div class="stat"><small>INPUT A</small><br><b id="sumA">0</b></div><div class="stat"><small>INPUT B</small><br><b id="sumB">0</b></div><div class="stat"><small>OUTPUT</small><br><b id="sumY">0</b></div></div>
+</section>
+<section id="learn" class="panel hidden"><h2>Logic Gate คืออะไร?</h2><p>Logic Gate หรือประตูลอจิก คือวงจรอิเล็กทรอนิกส์ดิจิทัลที่รับข้อมูลอินพุต แล้วประมวลผลตามกฎตรรกะเพื่อสร้างเอาต์พุต โดยใช้สถานะ 0 และ 1</p><h2>สัญลักษณ์และหลักการทำงาน</h2><div id="lessonList"></div><p class="muted">1 = HIGH / ON · 0 = LOW / OFF (ตามการกำหนดในวงจรทดลอง)</p></section>
+<section id="truth" class="panel hidden"><h2>ตารางค่าความจริง (Truth Table)</h2><label>เลือกประตูลอจิก <select id="truthGate"><option>AND</option><option>OR</option><option>NOT</option><option>NAND</option><option>NOR</option><option>XOR</option><option>XNOR</option></select></label><div style="overflow-x:auto;margin-top:14px"><table><thead id="truthHead"></thead><tbody id="truthBody"></tbody></table></div></section>
+<section id="quiz" class="panel hidden"><h2>แบบทดสอบความเข้าใจ</h2><div id="question" style="font-weight:bold;margin:18px 0"></div><div class="answers" id="answers"></div><p id="feedback" aria-live="polite"></p><button id="nextQuiz">ข้อต่อไป →</button><div class="muted" id="quizCount"></div></section>
+<footer>LOGIC GATE LAB · DIGITAL LEARNING TOOL</footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let gate='AND',a=0,b=0,qi=0,answered=false;
+const desc={AND:['Y = A · B','เอาต์พุตเป็น 1 เมื่ออินพุตทั้งสองเป็น 1','อินพุตทุกตัวต้องเป็น 1'],OR:['Y = A + B','เอาต์พุตเป็น 1 เมื่อมีอินพุตอย่างน้อยหนึ่งตัวเป็น 1','มีอินพุต 1 อย่างน้อยหนึ่งตัว'],NOT:['Y = Ā','เอาต์พุตตรงข้ามกับอินพุต A','กลับค่าลอจิก'],NAND:['Y = (A · B)̅','เอาต์พุตเป็น 0 เมื่ออินพุตทั้งสองเป็น 1','ตรงข้ามกับ AND'],NOR:['Y = (A + B)̅','เอาต์พุตเป็น 1 เมื่ออินพุตทั้งสองเป็น 0','ตรงข้ามกับ OR'],XOR:['Y = A ⊕ B','เอาต์พุตเป็น 1 เมื่ออินพุตแตกต่างกัน','อินพุตต้องไม่เหมือนกัน'],XNOR:['Y = (A ⊕ B)̅','เอาต์พุตเป็น 1 เมื่ออินพุตเหมือนกัน','อินพุตต้องเหมือนกัน']};
+const symbols={AND:'∩',OR:'≥1',NOT:'▷○',NAND:'∩○',NOR:'≥1○',XOR:'=1',XNOR:'=1○'};
+function ev(g,x,y){return g==='AND'?x&y:g==='OR'?x|y:g==='NOT'?1-x:g==='NAND'?1-(x&y):g==='NOR'?1-(x|y):g==='XOR'?x^y:1-(x^y)}
+function render(){let y=ev(gate,a,b);$('valA').textContent=a;$('valB').textContent=b;$('stateA').textContent=a?'ON':'OFF';$('stateB').textContent=b?'ON':'OFF';$('swA').classList.toggle('on',!!a);$('swB').classList.toggle('on',!!b);$('swB').disabled=gate==='NOT';$('swB').style.opacity=gate==='NOT'?.4:1;$('gateLabel').textContent=gate;$('led').classList.toggle('on',!!y);$('outVal').textContent=y;$('outState').textContent=y?'HIGH':'LOW';$('expression').textContent=desc[gate][0];$('explain').textContent=desc[gate][1];$('sumA').textContent=a;$('sumB').textContent=gate==='NOT'?'–':b;$('sumY').textContent=y;document.querySelectorAll('[data-gate]').forEach(e=>e.classList.toggle('active',e.dataset.gate===gate))}
+document.querySelectorAll('[data-gate]').forEach(e=>e.onclick=()=>{gate=e.dataset.gate;render()});$('swA').onclick=()=>{a=1-a;render()};$('swB').onclick=()=>{if(gate!=='NOT'){b=1-b;render()}};$('reset').onclick=()=>{a=b=0;render()};
+function truth(g){$('truthHead').innerHTML='<tr><th>A</th>'+(g==='NOT'?'':'<th>B</th>')+'<th>Y</th></tr>';$('truthBody').innerHTML=(g==='NOT'?[0,1]:[0,1,2,3]).map(i=>{let x=g==='NOT'?i:i>>1,y=g==='NOT'?0:i&1;return '<tr><td>'+x+'</td>'+(g==='NOT'?'':'<td>'+y+'</td>')+'<td><b style="color:'+(ev(g,x,y)?'#4ade80':'#fb9b82')+'">'+ev(g,x,y)+'</b></td></tr>'}).join('')}
+$('truthGate').onchange=e=>truth(e.target.value);truth('AND');
+$('lessonList').innerHTML=Object.keys(desc).map(g=>'<div class="lesson"><div class="symbol"><div style="font-size:21px">'+symbols[g]+'</div><b>'+g+'</b></div><div><b>'+g+'</b><div class="muted">'+desc[g][2]+'</div></div></div>').join('');
+const qs=[['AND Gate เมื่อ A=1 และ B=1 ผลลัพธ์คือเท่าไร?',['0','1'],1,'AND ต้องการอินพุตทุกตัวเป็น 1'],['OR Gate เมื่อ A=0 และ B=1 ผลลัพธ์คือเท่าไร?',['0','1'],1,'OR มีอินพุตเป็น 1 อย่างน้อยหนึ่งตัว'],['NOT Gate ทำหน้าที่อะไร?',['กลับค่าลอจิก','รวมอินพุต','เปรียบเทียบค่า'],0,'NOT กลับค่า 0 เป็น 1 และ 1 เป็น 0'],['XOR Gate เมื่อ A=1 และ B=1 ผลลัพธ์คือเท่าไร?',['0','1'],0,'XOR ให้ 1 เมื่ออินพุตแตกต่างกัน'],['NAND ตรงข้ามกับประตูลอจิกใด?',['OR','AND','XOR'],1,'NAND คือ NOT AND']];
+function quiz(){answered=false;$('feedback').textContent='';$('question').textContent=qs[qi][0];$('quizCount').textContent='ข้อ '+(qi+1)+' / 5';$('answers').innerHTML=qs[qi][1].map((v,i)=>'<button data-answer="'+i+'">'+String.fromCharCode(65+i)+'. '+v+'</button>').join('');$('answers').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{if(answered)return;answered=true;let ok=+btn.dataset.answer===qs[qi][2];$('feedback').textContent=(ok?'✓ ถูกต้อง! ':'✕ ยังไม่ถูกต้อง ')+qs[qi][3];$('feedback').className=ok?'good':'bad'})}
+$('nextQuiz').onclick=()=>{qi=(qi+1)%qs.length;quiz()};
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));['sim','learn','truth','quiz'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab))});
+quiz();render();
+})();
+</script>
+</body></html>
